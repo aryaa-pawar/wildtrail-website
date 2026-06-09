@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #EAD9D2;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+
+#root {
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.nav-link {
+  position: relative;
+  transition: color 220ms ease;
+}
+
+.nav-link::after {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 1px;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  background: #A75D4E;
+  transition: transform 220ms ease;
+}
+
+.nav-link:hover {
+  color: #A75D4E;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.glass-card {
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 32px;
+  background: rgb(255 255 255 / 30%);
+  box-shadow: 0 28px 90px rgb(34 34 34 / 12%);
+  backdrop-filter: blur(22px);
+}
+
+.premium-button {
+  display: inline-flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 0 24px;
+  font-weight: 800;
+  box-shadow: 0 18px 50px rgb(34 34 34 / 12%);
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.premium-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 70px rgb(34 34 34 / 18%);
+}
+
+.floating-field {
+  position: relative;
+  display: block;
+}
+
+.floating-field input,
+.floating-field textarea {
+  width: 100%;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 8%);
+  color: #FFFFFF;
+  outline: none;
+  padding: 24px 18px 12px;
+  transition: border 180ms ease, background 180ms ease;
+}
+
+.floating-field textarea {
+  resize: vertical;
+}
+
+.floating-field span {
+  pointer-events: none;
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  color: rgb(255 255 255 / 62%);
+  transition: transform 180ms ease, color 180ms ease, font-size 180ms ease;
+}
+
+.floating-field input:focus,
+.floating-field textarea:focus {
+  border-color: #EAD9D2;
+  background: rgb(255 255 255 / 12%);
+}
+
+.floating-field input:focus + span,
+.floating-field input:not(:placeholder-shown) + span,
+.floating-field textarea:focus + span,
+.floating-field textarea:not(:placeholder-shown) + span {
+  transform: translateY(-11px);
+  color: #EAD9D2;
+  font-size: 12px;
+}
+
+footer a {
+  display: block;
+  margin-top: 10px;
+  color: #5F5F5F;
+  font-weight: 650;
+}
+
+.footer-title {
+  color: #222222;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .glass-card {
+    border-radius: 28px;
+  }
+
+  .premium-button {
+    min-height: 50px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+}
